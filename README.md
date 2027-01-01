@@ -6,7 +6,8 @@
 <!-- spacer -->
 <p></p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![Build & tests](https://img.shields.io/github/actions/workflow/status/dragonsec-ai/ArchUnitPHP/ci.yml?branch=main&label=build%20%26%20tests)](https://github.com/dragonsec-ai/ArchUnitPHP/actions/workflows/ci.yml) [![Packagist](https://img.shields.io/packagist/v/archunit/archunit)](https://packagist.org/packages/archunit/archunit)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![Build & tests](https://img.shields.io/github/actions/workflow/status/dragonsec-ai/ArchUnitPHP/ci.yml?branch=main&label=build%20%26%20tests)](https://github.com/dragonsec-ai/ArchUnitPHP/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/dragonsec-ai/ArchUnitPHP.svg)](https://github.com/dragonsec-ai/ArchUnitPHP)<br>
+[![Packagist downloads](https://img.shields.io/packagist/dm/archunit/archunit.svg?color=007ec6)](https://packagist.org/packages/archunit/archunit) [![Packagist total downloads](https://img.shields.io/packagist/dt/archunit/archunit.svg?label=total%20downloads&color=007ec6)](https://packagist.org/packages/archunit/archunit)
 
 </div>
 
@@ -18,7 +19,7 @@ part of the [ArchUnitEverything](https://github.com/LukasNiessen/ArchUnitTS) fam
 
 _Inspired by the amazing ArchUnit library but we are not affiliated with ArchUnit._
 
-[Quickstart](#-5-min-quickstart) • [Setup](#-setup) • [Features](#-features) • [Error Messages](#-informative-error-messages) • [Configuration](#-debug-logging--configuration) • [Limitations](#-limitations) • [Contributing](#-contributing) • [Documentation](https://dragonsec-ai.github.io/ArchUnitPHP/)
+[Setup](#-setup) • [Use Cases](#-use-cases) • [Used By](#-used-by) • [Features](#-features) • [Error Messages](#-informative-error-messages) • [Limitations](#-limitations) • [Contributing](#-contributing) • [Documentation](https://dragonsec-ai.github.io/ArchUnitPHP/)
 
 ## ⚡ 5 min Quickstart
 
@@ -221,6 +222,38 @@ Composer project.
 composer config repositories.archunitphp path ../ArchUnitPHP
 composer require --dev "archunit/archunit:@dev"
 ```
+
+## 🐹 Use Cases
+
+- **Keep a layered application layered.** Assign files, folders, namespaces or types to named
+  layers and say which layers each one may use. [Layers](#layers)
+- **Keep frameworks out of the domain.** Forbid the domain from depending on Composer packages
+  such as `doctrine/**`, or on types in the infrastructure namespace.
+  [File rules](#file-rules) · [Type and namespace rules](#type-and-namespace-rules)
+- **Use a diagram as a contract.** Group code into slices by folder or namespace and check each
+  dependency against the arrows of a PlantUML component diagram.
+  [Slices and PlantUML diagrams](#-slices-and-plantuml-diagrams)
+- **Plan a refactor.** Export the dependency graph, collapsed to folders, namespaces or Composer
+  packages, as offline HTML, DOT, Mermaid or D2 and share it in code review.
+  [Dependency graphs](#-dependency-graphs)
+- **Keep classes small.** Put a ceiling on the method count, measure cohesion and coupling, and
+  keep an HTML architecture report as a CI artifact. [Metrics and reports](#-metrics-and-reports)
+- **Check a monorepo.** Analyze the Composer packages of a monorepo together.
+  [Composer workspaces](#-composer-workspaces)
+
+## 🐲 Example Projects
+
+- **[ArchUnitPHP's own architecture tests](https://github.com/dragonsec-ai/ArchUnitPHP/blob/main/tests/Integration/Architecture/DogfoodTest.php)**:
+  each of the library's seven domain modules may depend only on itself and `Common`, nothing
+  imports the facade, and each part uses only the libraries it is allowed to. Every rule must also
+  catch a deliberate violation in a [negative-control project](https://github.com/dragonsec-ai/ArchUnitPHP/tree/main/tests/Fixtures/DogfoodViolation).
+- **[One application, clean and violating](https://github.com/dragonsec-ai/ArchUnitPHP/tree/main/tests/Fixtures/Acceptance)**: two copies of a
+  small layered Composer project. The
+  [acceptance tests](https://github.com/dragonsec-ai/ArchUnitPHP/blob/main/tests/Integration/Acceptance/ArchitectureAcceptanceTest.php)
+  run the same rules against both: they pass on the clean copy and fail on the violating one.
+- **[A Pest test](https://github.com/dragonsec-ai/ArchUnitPHP/blob/main/tests/Fixtures/PestConsumer/tests/ArchitectureTest.php)**: a Pest
+  expectation with the native architecture constraint. CI installs the packaged library into this
+  project and runs it.
 
 ## 🏢 Used By
 
